@@ -52,6 +52,28 @@ pub fn main() !void {
 // 2.0000e23 ^ -1.0000e1 = -2.0000e123
 // ...
 ```
+# Dual
+## Forward Automatic Differentiation
+```zig
+// function we want derivatives of
+const Alg = Algebra(i32, 0, 0, 1);
+
+const fn_str = "(x + off1) * (x + off2)";
+
+// evaluate regular function
+try std.testing.expectEqualSlices(
+    i32,
+    &.{ 20, 0 },
+    &(try Alg.eval(fn_str, .{ .x = 3, .off1 = 2, .off2 = 1 })).val,
+);
+
+// evaluate derivative
+try std.testing.expectEqualSlices(
+    i32,
+    &.{ 20, 9 },
+    &(try Alg.eval(fn_str, .{ .x = try Alg.eval("3+e0", .{}), .off1 = 2, .off2 = 1 })).val,
+);
+```
 # PGA
 ## 2D
 ```zig
