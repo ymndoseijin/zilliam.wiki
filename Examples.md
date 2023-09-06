@@ -53,7 +53,9 @@ pub fn main() !void {
 # PGA
 ## 2D
 ```zig
-const Pga = PGA(f32, 2);
+const zilliam = @import("zilliam");
+
+const Pga = zilliam.PGA(f32, 2);
 
 const Point = Pga.Point;
 const A = Point.create(.{ -1, -1 });
@@ -72,8 +74,9 @@ const D = L.wedge(AC);
 ## 3D
 ```zig
 const zilliam = @import("zilliam");
+
 // this can work in any dimension!
-const Pga = PGA(f32, 3);
+const Pga = zilliam.PGA(f32, 3);
 
 const Point = Pga.Point;
 const A = Point.create(.{ -1, -1, -1 });
