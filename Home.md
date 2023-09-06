@@ -8,4 +8,4 @@ For all these applications, Zilliam gives you access to useful functions such as
 
 Thanks to Zig's comptime capabilities and vectors, all of this can be done in a generic and performant way that works in any architecture supported by Zig. Zilliam provides SIMD optimized batched and single operations which can accelerate computation.
 
-Example code is coming soon.
+Example code can be found [here](https://github.com/ymndoseijin/zilliam/wiki/Examples).
