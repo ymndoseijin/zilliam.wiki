@@ -1,9 +1,11 @@
 # Generic
 ## Batch Operations
 ```zig
+const zilliam = @import("zilliam");
+
 // you can change this to any algebra
-const Alg = Algebra(f32, 3, 0, 1);
-const Blades = getBlades(Alg, .{});
+const Alg = zilliam.Algebra(f32, 3, 0, 1);
+const Blades = zilliam.blades.Blades(Alg, .{});
 const Types = Blades.FormatTypes;
 
 const Vector = Types[1];
