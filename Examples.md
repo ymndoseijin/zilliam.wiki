@@ -51,6 +51,24 @@ pub fn main() !void {
 // ...
 ```
 # PGA
+## 2D
+```zig
+const Pga = PGA(f32, 2);
+
+const Point = Pga.Point;
+const A = Point.create(.{ -1, -1 });
+const C = Point.create(.{ 1, 1 });
+
+const L = Point.create(.{ 0, 0.5 }).regressive(Point.create(.{ 1, -0.5 }));
+
+const AC = A.regressive(C);
+
+// intersection of line L with line AC
+const D = L.wedge(AC);
+
+// Point.get(D) == .{0.25, 0.25}
+```
+
 ## 3D
 ```zig
 const zilliam = @import("zilliam");
